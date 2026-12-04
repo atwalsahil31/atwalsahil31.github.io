@@ -335,6 +335,9 @@ body { background: var(--bg); overflow-x: hidden; }
   .blob { filter: blur(70px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .blob, .hero h1 em { animation: none; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
+  /* keep gentle ambient motion; drop slide/lift transforms */
+  .b1 { animation-duration: 60s; } .b2 { animation-duration: 70s; } .b3 { animation-duration: 80s; }
+  .js .reveal { transform: none; transition: opacity .8s ease; }
+  .pillar:hover, .project:hover, .js .pillar.reveal.in:hover, .js .project.reveal.in:hover { transform: none; }
+  .role { transition: opacity .35s; } .role.out { transform: none; }
 }

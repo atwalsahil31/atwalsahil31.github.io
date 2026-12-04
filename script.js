@@ -18,7 +18,7 @@
     el.classList.add('reveal');
     el.style.transitionDelay = `${(i % 3) * 90}ms`;
   });
-  if ('IntersectionObserver' in window && !reduce) {
+  if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
@@ -30,7 +30,7 @@
   /* Rotating focus areas */
   const roles = ['Machine Translation', 'Recommender Systems', 'Large Language Models', 'Apache Spark', 'Web Development'];
   const roleEl = document.getElementById('role');
-  if (roleEl && !reduce) {
+  if (roleEl) {
     let i = 0;
     setInterval(() => {
       roleEl.classList.add('out');
@@ -58,7 +58,7 @@
     const count = Math.min(90, Math.round((w * h) / 16000));
     nodes = Array.from({ length: count }, () => ({
       x: Math.random() * w, y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+      vx: (Math.random() - 0.5) * (reduce ? 0.12 : 0.35), vy: (Math.random() - 0.5) * (reduce ? 0.12 : 0.35),
       r: Math.random() * 1.6 + 1
     }));
   };
@@ -68,12 +68,12 @@
     const max = 140;
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
-      if (!reduce) {
+      {
         a.x += a.vx; a.y += a.vy;
         if (a.x < 0 || a.x > w) a.vx *= -1;
         if (a.y < 0 || a.y > h) a.vy *= -1;
         const dx = mouse.x - a.x, dy = mouse.y - a.y, d = Math.hypot(dx, dy);
-        if (d < 180) { a.x += dx * 0.004; a.y += dy * 0.004; }
+        if (!reduce && d < 180) { a.x += dx * 0.004; a.y += dy * 0.004; }
       }
       for (let j = i + 1; j < nodes.length; j++) {
         const b = nodes[j];
@@ -89,14 +89,14 @@
     ctx.globalAlpha = 1;
     ctx.fillStyle = ink;
     nodes.forEach((n) => { ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill(); });
-    if (!reduce) raf = requestAnimationFrame(draw);
+    raf = requestAnimationFrame(draw);
   };
 
   window.addEventListener('resize', () => { cancelAnimationFrame(raf); resize(); draw(); });
   window.addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
   window.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) cancelAnimationFrame(raf); else if (!reduce) draw();
+    if (document.hidden) cancelAnimationFrame(raf); else draw();
   });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
     ink = css('--net-node'); line = css('--net-line');
