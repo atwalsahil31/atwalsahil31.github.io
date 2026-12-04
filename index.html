@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sahil Atwal — Web Development, Machine Learning &amp; AI</title>
+  <meta name="description" content="Portfolio of Sahil Atwal, M.Tech Data Science student at JUIT working on web development, machine learning and artificial intelligence: machine translation, recommender-system simulators and distributed processing with Apache Spark.">
+  <meta property="og:title" content="Sahil Atwal — Web Development, Machine Learning &amp; AI">
+  <meta property="og:description" content="Machine translation, recommender-system simulators, Apache Spark and full-stack web development.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f6f3ee">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2a3a'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='34' fill='%23f6f3ee'%3ESA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">Sahil Atwal</a>
+      <nav aria-label="Primary">
+        <a href="#expertise">Expertise</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <p class="eyebrow">M.Tech Data Science · Jaypee University of Information Technology</p>
+      <h1>I build for the web and do research on <em>language</em> and <em>recommendation</em> models.</h1>
+      <p class="lede">I'm Sahil Atwal, from Kangra, Himachal Pradesh. I started out in full-stack web development and software testing. Today I work on machine learning and AI: fine-tuning large language models for English–Hindi translation, checking how far LLM-based user simulators can be trusted in recommender systems, and running distributed data processing on Apache Spark.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See projects</a>
+        <a class="btn" href="https://github.com/atwalsahil31" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/sahil-atwal-a70779217" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+
+    <section class="wrap section" id="expertise">
+      <div class="section-head">
+        <span class="num">01</span>
+        <h2>Expertise</h2>
+      </div>
+      <div class="grid three">
+        <article class="pillar">
+          <h3>Web Development</h3>
+          <p>Responsive front ends and Java back ends, from an internship as a full-stack Java developer. I also write test plans and test cases for e-commerce sites.</p>
+          <ul class="tags">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Java</li><li>SQL / MySQL</li><li>Manual testing</li><li>Jira</li>
+          </ul>
+        </article>
+        <article class="pillar">
+          <h3>Machine Learning</h3>
+          <p>Training and evaluating recommender models, designing experiments with fixed seeds and pre-registered hypotheses, and processing large datasets in parallel.</p>
+          <ul class="tags">
+            <li>Python</li><li>PyTorch</li><li>Recommender systems</li><li>Apache Spark / PySpark</li><li>Evaluation &amp; statistics</li>
+          </ul>
+        </article>
+        <article class="pillar">
+          <h3>Artificial Intelligence</h3>
+          <p>Fine-tuning and evaluating large language models: QLoRA supervised fine-tuning, preference optimization, and LLMs used as simulated users.</p>
+          <ul class="tags">
+            <li>LLMs</li><li>Hugging Face Transformers</li><li>QLoRA / PEFT</li><li>Preference optimization</li><li>Machine translation</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="projects">
+      <div class="section-head">
+        <span class="num">02</span>
+        <h2>Projects</h2>
+      </div>
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="kicker">Artificial Intelligence · NLP</span>
+          <h3>TAM-Targeted Preference Optimization for English→Hindi Machine Translation</h3>
+        </div>
+        <div class="project-body">
+          <p>Translation models often get Hindi <strong>tense, aspect and mood (TAM)</strong> wrong, even when the rest of the sentence is fine. This M.Tech research project builds TAM-specific preference pairs and a Hindi TAM challenge set, then uses them to train LLM translators with preference optimization so they learn which verb forms are correct.</p>
+          <ul class="points">
+            <li>Reproduced the IndicTrans2 baseline to within 0.3–0.9 chrF++ of the published scores on all six evaluation set/direction pairs.</li>
+            <li>Fine-tuned Llama-3.1-8B with 4-bit QLoRA on 20k BPCC sentence pairs. It reached <strong>52.5 chrF</strong> on FLORES En→Hi, +3.6 over zero-shot (p = 0.001).</li>
+            <li>Found that supervised fine-tuning alone did not fix TAM errors, which is the reason for the targeted preference-optimization stage.</li>
+          </ul>
+          <ul class="tags"><li>Llama-3.1-8B</li><li>IndicTrans2</li><li>QLoRA</li><li>chrF / COMET</li><li>Kaggle GPUs</li></ul>
+          <a class="link" href="https://github.com/atwalsahil31/tamcpo-nmt" target="_blank" rel="noopener">View repository <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="kicker">Machine Learning · Recommender Systems</span>
+          <h3>Recommender-System LLM Simulator</h3>
+        </div>
+        <div class="project-body">
+          <p>Offline recommender research increasingly relies on simulated users, and LLMs are now being proposed as those simulators. This project tests whether such simulators can support real decisions. It compares learned simulators (MF, DeepFM, Two-Tower) with zero-shot and agent-style LLM simulators on real user feedback from KuaiRec, KuaiRand, Coat and MIND.</p>
+          <ul class="points">
+            <li>On KuaiRec short videos, LLM simulators (Qwen2.5 3B–32B, Yi-1.5, InternLM2.5) scored AUC 0.39–0.60, against <strong>0.82–0.85</strong> for learned simulators.</li>
+            <li>The gap depends on the domain. On Coat fashion ratings, LLM simulators performed about as well as the learned models.</li>
+            <li>Includes a policy-ranking audit, uncertainty and conformal checks, and a causal world-model + RL pipeline (CARES) for long-term recommendation health.</li>
+          </ul>
+          <ul class="tags"><li>PyTorch</li><li>SASRec / LightGCN</li><li>LLM simulators</li><li>Reinforcement learning</li><li>Pre-registered evaluation</li></ul>
+          <span class="link muted">Repository private while the paper is in preparation</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="kicker">Big Data · Distributed Systems</span>
+          <h3>Apache Spark Distributed Parallel Processing System</h3>
+        </div>
+        <div class="project-body">
+          <p>Building and running Spark applications in both <strong>standalone</strong> and <strong>distributed</strong> cluster setups. The project covers how the driver, cluster manager, executors and tasks work together to process data in parallel, and how configuration affects speed and reliability.</p>
+          <ul class="points">
+            <li>Set up standalone and multi-node distributed Spark, including executor memory, cores and shuffle partitions.</li>
+            <li>Wrote Spark applications using RDD, DataFrame and Dataset APIs, with lazy transformations compiled into a DAG of stages.</li>
+            <li>Compared storage options (HDFS, S3, Cassandra, HBase, local FS) and tuning for performance, resource use and fault tolerance.</li>
+          </ul>
+          <ul class="tags"><li>Apache Spark</li><li>PySpark</li><li>Spark SQL</li><li>Cluster configuration</li><li>HDFS</li></ul>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="kicker">Web · Quality Assurance</span>
+          <h3>OpenCart E-commerce Testing</h3>
+        </div>
+        <div class="project-body">
+          <p>Manual testing of an OpenCart online store, checking that every feature met its requirements before release.</p>
+          <ul class="points">
+            <li>Wrote test plans and detailed test cases from OpenCart requirements and user stories, covering the full e-commerce flow.</li>
+            <li>Ran functional, cross-browser and cross-device testing, and tracked defects and results in Jira and Excel.</li>
+          </ul>
+          <ul class="tags"><li>OpenCart</li><li>Manual testing</li><li>Jira</li><li>Excel</li></ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="wrap section" id="experience">
+      <div class="section-head">
+        <span class="num">03</span>
+        <h2>Experience &amp; Education</h2>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span class="when">Present</span>
+          <div><h3>M.Tech, Data Science</h3><p class="where">Jaypee University of Information Technology, Waknaghat, Solan</p><p>Research in machine translation and recommender systems.</p></div>
+        </li>
+        <li>
+          <span class="when">Aug 2023 – Jan 2024</span>
+          <div><h3>Full Stack Java Developer Intern</h3><p class="where">Tap Academy · Bengaluru</p><p>Built responsive web applications with HTML and CSS, and managed and queried SQL databases.</p></div>
+        </li>
+        <li>
+          <span class="when">Sep 2021 – Jan 2022</span>
+          <div><h3>Graduate Engineer Trainee</h3><p class="where">Vodafone Intelligent Solutions · Pune</p><p>Wrote test plans and test cases for OpenCart e-commerce features, and kept test documentation up to date.</p></div>
+        </li>
+        <li>
+          <span class="when">2016 – 2020</span>
+          <div><h3>B.Tech, Computer Science &amp; Engineering</h3><p class="where">University Institute of Information Technology, HPU, Shimla</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap section contact" id="contact">
+      <div class="section-head">
+        <span class="num">04</span>
+        <h2>Contact</h2>
+      </div>
+      <p class="contact-lede">I'm open to research collaborations and roles in ML, AI and web development.</p>
+      <ul class="contact-list">
+        <li><span>Email</span><a href="mailto:sahilatwal31@gmail.com">sahilatwal31@gmail.com</a></li>
+        <li><span>GitHub</span><a href="https://github.com/atwalsahil31" target="_blank" rel="noopener">github.com/atwalsahil31</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/sahil-atwal-a70779217" target="_blank" rel="noopener">linkedin.com/in/sahil-atwal-a70779217</a></li>
+        <li><span>Location</span><p>Kangra, Himachal Pradesh, India</p></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>© 2026 Sahil Atwal</p>
+    <p><a href="https://github.com/atwalsahil31/atwalsahil31.github.io" target="_blank" rel="noopener">Source on GitHub</a></p>
+  </footer>
+</body>
+</html>
